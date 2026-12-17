@@ -5,6 +5,7 @@
   "version": "3.5.1",
   "license": "GPL-3.0-or-later",
   "package": "bundle",
+  "minify": true,
   "java": 25,
   "target": 21,
   "url": "https://thenextlvl.net/docs/tweaks",
