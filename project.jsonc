@@ -1,0 +1,40 @@
+{
+  "$schema": "https://github.com/java-package-manager/jpm/releases/latest/download/project.schema.json",
+  "name": "tweaks",
+  "group": "net.thenextlvl.tweaks",
+  "version": "3.5.1",
+  "license": "GPL-3.0-or-later",
+  "package": "bundle",
+  "minify": true,
+  "java": 25,
+  "target": 21,
+  "url": "https://thenextlvl.net/docs/tweaks",
+  "filter": ["paper-plugin.yml"],
+  "runtime": {
+    "dev.faststats.metrics:bukkit": "^0.31.0",
+    "net.thenextlvl.core:files": "^4.0.0-pre1",
+    "net.thenextlvl.core:paper": "^3.0.0-pre1",
+    "net.thenextlvl.version-checker:modrinth-paper": "^1.0.1",
+    "net.thenextlvl:i18n": "^2.0.0",
+    "net.thenextlvl:nbt": "^4.3.6",
+    "org.bstats:bstats-bukkit": "^3.2.1"
+  },
+  "dev": {
+    "io.papermc.paper:paper-api": "26.4.+",
+    "net.thenextlvl:service-io": "^3.0.0-pre11"
+  },
+  "relocate": {
+    "org.bstats": "net.thenextlvl.tweaks.metrics.bstats",
+    "dev.faststats": "net.thenextlvl.tweaks.metrics.faststats"
+  },
+  "repositories": [
+    "https://repo.thenextlvl.net/releases/",
+    "https://repo.thenextlvl.net/snapshots/",
+    "https://repo.papermc.io/repository/maven-public/"
+  ],
+  "extensions": {
+    "github:java-package-manager/jpm-format": "^0.17.3",
+    "github:java-package-manager/jpm-changeset": "^0.9.0",
+    "github:java-package-manager/mc-publish": "^0.7.0"
+  }
+}

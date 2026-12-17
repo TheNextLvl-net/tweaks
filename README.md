@@ -34,7 +34,7 @@ An EssentialsX-like plugin
 ### Time commands
 
 | Command                                        | Alternatives          | Description                             | Permission                    |
-|------------------------------------------------|-----------------------|-----------------------------------------|-------------------------------|
+| ---------------------------------------------- | --------------------- | --------------------------------------- | ----------------------------- |
 | `/time add <time> [<world>]`                   |                       | add N amount of ticks to the world time | tweaks.command.time.add       |
 | `/time query [day/daytime/gametime] [<world>]` |                       | query the time of a world               | tweaks.command.time.query     |
 | `/time set afternoon [<world>]`                |                       | set the time to afternoon (9000 ticks)  | tweaks.command.time.afternoon |
@@ -49,7 +49,7 @@ An EssentialsX-like plugin
 ### Weather commands
 
 | Command            | Alternatives | Description       | Permission                     |
-|--------------------|--------------|-------------------|--------------------------------|
+| ------------------ | ------------ | ----------------- | ------------------------------ |
 | `/weather clear`   | `/sun`       | let the sun shine | tweaks.command.weather.sun     |
 | `/weather rain`    | `/rain`      | let it rain       | tweaks.command.weather.rain    |
 | `/weather thunder` | `/thunder`   | let it thunder    | tweaks.command.weather.thunder |
@@ -59,7 +59,7 @@ The perm-pack to grant all permissions: `tweaks.commands.environmental`
 ## Home commands
 
 | Command                 | Aliases    | Description                | Permission                 |
-|-------------------------|------------|----------------------------|----------------------------|
+| ----------------------- | ---------- | -------------------------- | -------------------------- |
 | `/delete-home [<name>]` | `/delhome` | Delete your homes          | tweaks.command.home.delete |
 | `/home [<name>]`        |            | Teleport you to your homes | tweaks.command.home        |
 | `/homes`                |            | List all of your homes     | tweaks.command.home        |
@@ -68,7 +68,7 @@ The perm-pack to grant all permissions: `tweaks.commands.environmental`
 ## Item commands
 
 | Command                              | Aliases  | Description                                        | Permission                 |
-|--------------------------------------|----------|----------------------------------------------------|----------------------------|
+| ------------------------------------ | -------- | -------------------------------------------------- | -------------------------- |
 | `/enchant <enchantment> [<level>]`   |          | enchant your tools                                 | tweaks.command.enchant     |
 | `/head [player/url/value] [<value>]` | `/skull` | receive heads or information about them            | tweaks.command.head        |
 | `/item [item] (amount)`              | `/i`     | gives you an item of your choice                   | tweaks.command.item        |
@@ -87,7 +87,7 @@ The perm-pack to grant all permissions: `tweaks.commands.item`
 ## MSG commands
 
 | Command                   | Aliases                                | Description                                | Permission                |
-|---------------------------|----------------------------------------|--------------------------------------------|---------------------------|
+| ------------------------- | -------------------------------------- | ------------------------------------------ | ------------------------- |
 | `/msg <player> <message>` | `/tell`<br/>`/write`<br/>`/t`<br/>`/w` | Send a private message to a player         | tweaks.command.msg        |
 | `/msgtoggle`              | `/togglemsg`                           | Toggle receiving private messages          | tweaks.command.msg.toggle |
 | `/reply <message>`        | `/r`                                   | Reply to the last received private message | tweaks.command.msg.reply  |
@@ -95,7 +95,7 @@ The perm-pack to grant all permissions: `tweaks.commands.item`
 ## Player commands
 
 | Command                                       | Aliases                   | Description                                        | Permission                                                                                                                                                          | Argument | Permission |
-|-----------------------------------------------|---------------------------|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|------------|
+| --------------------------------------------- | ------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
 | `/back`                                       |                           | go back to your last position                      | tweaks.command.back                                                                                                                                                 |          |            |
 | `/enderchest [<player>]`                      | `/ec`                     | open your own or someone else's enderchest         | tweaks.command.enderchest<br/>permits to use the command /enderchest<br/>to allow changes inside of an enderchest, grant<ul><li>tweaks.command.enderchest.edit</ul> | player   | *.others   |
 | `/feed [<players>]`                           |                           | satisfy your own or someone else's hunger          | tweaks.command.feed                                                                                                                                                 | player   | *.others   |
@@ -119,7 +119,7 @@ The perm-pack to grant all permissions: `tweaks.commands.player`
 ## Server commands
 
 | Command                              | Aliases         | Description                                | Permission               |
-|--------------------------------------|-----------------|--------------------------------------------|--------------------------|
+| ------------------------------------ | --------------- | ------------------------------------------ | ------------------------ |
 | `/broadcast <message>`               | `/bc`           | Broadcast a message                        | tweaks.command.broadcast |
 | `/lobby`                             | `/hub`<br/>`/l` | Connect to the lobby                       | tweaks.command.lobby     |
 | `/motd clear`                        |                 | Reset the motd of the server               | tweaks.command.motd      |
@@ -132,7 +132,7 @@ The perm-pack to grant all permissions: `tweaks.commands.server`
 ## Social commands
 
 | Command      | Aliases                            | Description                               |
-|--------------|------------------------------------|-------------------------------------------|
+| ------------ | ---------------------------------- | ----------------------------------------- |
 | `/discord`   | `/dc`                              | Receive the server's Discord invite       |
 | `/reddit`    |                                    | Receive the server's Subreddit link       |
 | `/teamspeak` | `/teamspeak3`<br/>`/ts`<br/>`/ts3` | Receive the server's TeamSpeak link       |
@@ -143,14 +143,14 @@ The perm-pack to grant all permissions: `tweaks.commands.server`
 ## Spawn commands
 
 | Command                                             | Aliases     | Description            | Permission              |
-|-----------------------------------------------------|-------------|------------------------|-------------------------|
+| --------------------------------------------------- | ----------- | ---------------------- | ----------------------- |
 | `/set-spawn [<position>] [<yaw>] <pitch> [<world>]` | `/setspawn` | Set the spawn location | tweaks.command.setspawn |
 | `/spawn`                                            |             | Teleport you to spawn  | tweaks.command.spawn    |
 
 ## TPA commands
 
 | Command             | Aliases      | Description                                     | Permission                |
-|---------------------|--------------|-------------------------------------------------|---------------------------|
+| ------------------- | ------------ | ----------------------------------------------- | ------------------------- |
 | `/tpa <player>`     | `/tpask`     | Request to teleport to a player                 | tweaks.command.tpa        |
 | `/tpaccept`         |              | Accept a teleport request                       | tweaks.command.tpa.accept |
 | `/tpadeny`          | `/tpdeny`    | Deny a teleport request                         | tweaks.command.tpa.deny   |
@@ -160,7 +160,7 @@ The perm-pack to grant all permissions: `tweaks.commands.server`
 ## Warp commands
 
 | Command               | Aliases    | Description              | Permission                 |
-|-----------------------|------------|--------------------------|----------------------------|
+| --------------------- | ---------- | ------------------------ | -------------------------- |
 | `/delete-warp <warp>` | `/delwarp` | Delete a warp point      | tweaks.command.warp.delete |
 | `/set-warp <warp>`    | `/setwarp` | Set a new warp point     | tweaks.command.warp.set    |
 | `/warp <warp>`        |            | Warp to a location       | tweaks.command.warp        |
@@ -169,7 +169,7 @@ The perm-pack to grant all permissions: `tweaks.commands.server`
 ## Workstation commands
 
 | Command              | Aliases        | Description                      | Permission                       |
-|----------------------|----------------|----------------------------------|----------------------------------|
+| -------------------- | -------------- | -------------------------------- | -------------------------------- |
 | `/anvil`             |                | Open a virtual anvil             | tweaks.command.anvil             |
 | `/cartography-table` | `/cartography` | Open a virtual cartography table | tweaks.command.cartography-table |
 | `/enchanting-table`  | `/enchanting`  | Open a virtual enchanting table  | tweaks.command.enchanting-table  |
@@ -188,7 +188,7 @@ The perm-pack to grant all permissions: `tweaks.commands.workstation`
 These tags can be used within the `chat-format` of your translation files. To insert a tag, use `<tag>`.
 
 | Tag             | Description                                                                  |
-|-----------------|------------------------------------------------------------------------------|
+| --------------- | ---------------------------------------------------------------------------- |
 | delete          | A clickable component to delete the message.                                 |
 | display_name    | The display name of the sender.                                              |
 | message         | The original message sent by the player.                                     |
@@ -202,7 +202,7 @@ These tags can be used within the `chat-format` of your translation files. To in
 > such as [LuckPerms](https://github.com/LuckPerms/LuckPerms)
 
 | Tag               | Description                                                          |
-|-------------------|----------------------------------------------------------------------|
+| ----------------- | -------------------------------------------------------------------- |
 | chat_display_name | Displays the player's display name. (not the same as `display_name`) |
 | chat_prefix       | The prefix of the sender.                                            |
 | chat_suffix       | The suffix of the sender.                                            |
@@ -216,7 +216,7 @@ These tags can be used within the `chat-format` of your translation files. To in
 > such as [Economist](https://github.com/TheNextLvl-net/economist).
 
 | Tag                      | Description                                                                                        |
-|--------------------------|----------------------------------------------------------------------------------------------------|
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
 | balance                  | Displays the player's current balance, formatted according to the server's economy settings.       |
 | balance_unformatted      | Displays the player's balance without any formatting (raw number).                                 |
 | bank_balance             | Displays the player's bank account balance (if applicable), formatted as per the economy settings. |
@@ -270,7 +270,7 @@ Alternatively, you can use the command:
 ## General Configuration
 
 | Option                     | Description                                            |
-|----------------------------|--------------------------------------------------------|
+| -------------------------- | ------------------------------------------------------ |
 | `message-deletion-timeout` | Time in milliseconds chat messages may be deleted for. |
 | `back-buffer-stack-size`   | How many back-locations should be stored per user.     |
 | `default-permission-level` | _Clientside_ permission level assigned to users. (1-4) |
@@ -285,7 +285,7 @@ Alternatively, you can use the command:
 ## Features Configuration
 
 | Option  | Description                                                            |
-|---------|------------------------------------------------------------------------|
+| ------- | ---------------------------------------------------------------------- |
 | `homes` | Enables or disables the homes feature.                                 |
 | `msg`   | Enables or disables the private message feature.                       |
 | `spawn` | Enables or disables the spawn feature.                                 |
@@ -296,7 +296,7 @@ Alternatively, you can use the command:
 ## Features Social Configuration
 
 | Option              | Description                                          |
-|---------------------|------------------------------------------------------|
+| ------------------- | ---------------------------------------------------- |
 | `add-link-commands` | Enable link commands like `/discord`, `/reddit` etc. |
 | `add-server-links`  | Whether to add the links to the `Server Links` tab.  |
 | `announcements`     | Enables the announcements feature.                   |
@@ -319,14 +319,14 @@ Alternatively, you can use the command:
 ## Home Configuration
 
 | Option         | Description                                                           |
-|----------------|-----------------------------------------------------------------------|
+| -------------- | --------------------------------------------------------------------- |
 | `limit`        | Maximum number of homes allowed (negative value indicates unlimited). |
 | `unnamed-name` | Default name for unnamed homes.                                       |
 
 ## Spawn Configuration
 
 | Option                    | Description                                              |
-|---------------------------|----------------------------------------------------------|
+| ------------------------- | -------------------------------------------------------- |
 | `teleport-on-first-join`  | Teleports player to spawn on first join.                 |
 | `teleport-on-join`        | Teleports player to spawn on join.                       |
 | `teleport-on-respawn`     | Teleports player to spawn on respawn.                    |
@@ -338,7 +338,7 @@ Alternatively, you can use the command:
 ### Inventory GUI
 
 | Option        | Description                                           |
-|---------------|-------------------------------------------------------|
+| ------------- | ----------------------------------------------------- |
 | `helmet`      | Material for the helmet placeholder slot in GUI.      |
 | `chestplate`  | Material for the chestplate placeholder slot in GUI.  |
 | `leggings`    | Material for the leggings placeholder slot in GUI.    |
@@ -351,7 +351,7 @@ Alternatively, you can use the command:
 ### Homes GUI
 
 | Option                 | Description                                                 |
-|------------------------|-------------------------------------------------------------|
+| ---------------------- | ----------------------------------------------------------- |
 | `enabled`              | Enables or disables the homes GUI. (chat based if disabled) |
 | `rows`                 | Number of rows in the homes GUI.                            |
 | `action-slots`         | Slots in the homes GUI that may contain homes.              |
@@ -361,7 +361,7 @@ Alternatively, you can use the command:
 ### Warps GUI
 
 | Option                 | Description                                                |
-|------------------------|------------------------------------------------------------|
+| ---------------------- | ---------------------------------------------------------- |
 | `enabled`              | Enables or disables the warps GUI. (chat base if disabled) |
 | `rows`                 | Number of rows in the warps GUI.                           |
 | `action-slots`         | Slots in the warps GUI that may contain warps.             |
@@ -371,7 +371,7 @@ Alternatively, you can use the command:
 ### Name Icons
 
 | Option       | Description                |
-|--------------|----------------------------|
+| ------------ | -------------------------- |
 | `name-icons` | Icons for named locations. |
 
 #### Example
@@ -390,7 +390,7 @@ Alternatively, you can use the command:
 ## Teleport Configuration
 
 | Option                    | Description                                             |
-|---------------------------|---------------------------------------------------------|
+| ------------------------- | ------------------------------------------------------- |
 | `cooldown`                | Cooldown time in milliseconds for teleportation.        |
 | `cooldown-allow-movement` | Allows movement during teleport cooldown.               |
 | `tpa-timeout`             | Timeout duration in milliseconds for teleport requests. |
@@ -400,7 +400,7 @@ The permission to bypass the teleportation cooldown is `tweaks.teleport.cooldown
 ## Animals Configuration
 
 | Option                       | Description                                                               |
-|------------------------------|---------------------------------------------------------------------------|
+| ---------------------------- | ------------------------------------------------------------------------- |
 | `cow-milking-cooldown`       | Cooldown time in milliseconds for cow milking.                            |
 | `mushroom-stew-cooldown`     | Cooldown time in milliseconds for getting mushroom stew from a mooshroom. |
 | `sheep-wool-growth-cooldown` | Cooldown time in milliseconds before sheep can grow back their wool.      |
@@ -409,7 +409,7 @@ The permission to bypass the teleportation cooldown is `tweaks.teleport.cooldown
 ## Links Configuration
 
 | Option          | Description                            |
-|-----------------|----------------------------------------|
+| --------------- | -------------------------------------- |
 | `announcements` | URL for announcements.                 |
 | `community`     | URL for community.                     |
 | `feedback`      | URL for feedback.                      |
@@ -441,7 +441,7 @@ The permission to bypass the teleportation cooldown is `tweaks.teleport.cooldown
       "test-1",
       // can contain as many aliases you want
       ""
-      // can even be empty to work on '/' 
+      // can even be empty to work on '/'
     ],
   },
   "nope": {
