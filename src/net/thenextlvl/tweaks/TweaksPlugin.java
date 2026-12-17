@@ -4,7 +4,8 @@ import com.google.gson.GsonBuilder;
 import core.file.FileIO;
 import core.file.formats.GsonFile;
 import dev.faststats.ErrorTracker;
-import dev.faststats.bukkit.BukkitContext;
+import dev.faststats.FastStatsContext;
+import dev.faststats.bukkit.FastStatsBukkit;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.key.Key;
@@ -134,10 +135,10 @@ public final class TweaksPlugin extends JavaPlugin {
     public static final ErrorTracker ERROR_TRACKER = ErrorTracker.contextAware();
 
     private final Metrics metrics = new Metrics(this, 19651);
-    private final BukkitContext context = new BukkitContext.Factory(this, "49d8e8036457cf422c4b684d7ab81dbd")
+    private final FastStatsContext context = FastStatsBukkit.builder(this)
             .metrics(dev.faststats.Metrics.Factory::create)
             .errorTrackerService(ERROR_TRACKER)
-            .create();
+            .build();
     private final PluginVersionChecker versionChecker = new PluginVersionChecker(this);
 
     private final CommandConfig commands = new GsonFile<>(
