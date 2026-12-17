@@ -139,9 +139,9 @@ public class OfflineTeleportCommand {
         final var pos = tag.<DoubleTag>getAsList("Pos");
         final var z = pos.get(2).getAsDouble();
         final var y = pos.get(1).getAsDouble();
-        final var x = pos.get(0).getAsDouble();
+        final var x = pos.getFirst().getAsDouble();
         final var rotation = tag.<FloatTag>getAsList("Rotation");
-        final var yaw = rotation.get(0).getAsFloat();
+        final var yaw = rotation.getFirst().getAsFloat();
         final var pitch = rotation.get(1).getAsFloat();
         return new Location(world, x, y, z, yaw, pitch);
     }

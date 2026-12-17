@@ -367,6 +367,7 @@ public final class TweaksPlugin extends JavaPlugin {
         getServer().getServerLinks().addLink(translation, URI.create(url));
     }
 
+    @Override
     public void saveConfig() {
         if (config != null) config.save();
     }
