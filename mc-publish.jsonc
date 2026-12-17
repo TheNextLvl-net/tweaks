@@ -1,0 +1,21 @@
+{
+  "$schema": "https://github.com/java-package-manager/mc-publish/releases/latest/download/mc-publish.schema.json",
+  "modrinth": {
+    "project": "HLkJsjy0",
+    "loaders": ["paper", "folia"],
+    "gameVersions": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"],
+    "body": "README.md",
+    "dependencies": [
+      { "project": "service-io", "type": "optional" }
+    ]
+  },
+  "hangar": {
+    "project": "Tweaks",
+    "page": "README.md",
+    "platforms": { "paper": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"] },
+    "dependencies": [
+      { "name": "ServiceIO", "required": false }
+    ]
+  },
+  "github": {}
+}

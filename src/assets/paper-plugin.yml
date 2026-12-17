@@ -1,0 +1,194 @@
+api-version: "1.21.11"
+name: "Tweaks"
+version: "${version}"
+main: "net.thenextlvl.tweaks.TweaksPlugin"
+description: "A useful command collection"
+load: "POSTWORLD"
+authors: ["NonSwag"]
+contributors: ["CyntrixAlgorithm"]
+website: "${url}"
+folia-supported: true
+dependencies:
+  server:
+    ServiceIO:
+      load: "AFTER"
+      required: false
+permissions:
+  tweaks.admin:
+    description: "Allows admin access to everything Tweaks offers"
+    default: "op"
+    children:
+      - "tweaks.commands.environmental"
+      - "tweaks.commands.item"
+      - "tweaks.commands.player"
+      - "tweaks.commands.server"
+      - "tweaks.commands.workstation"
+      - "tweaks.chat.delete"
+      - "tweaks.teleport.cooldown.bypass"
+      - "tweaks.command.gamemode.others"
+  tweaks.chat.delete:
+    children: ["tweaks.chat.delete.own"]
+  tweaks.command.enderchest.edit:
+    children: ["tweaks.command.enderchest.others"]
+  tweaks.command.enderchest.others:
+    children: ["tweaks.command.enderchest"]
+  tweaks.command.feed.others:
+    children: ["tweaks.command.feed"]
+  tweaks.command.fly.others:
+    children: ["tweaks.command.fly"]
+  tweaks.command.gamemode.others:
+    children: ["tweaks.command.gamemode"]
+  tweaks.command.god.others:
+    children: ["tweaks.command.god"]
+  tweaks.command.heal.others:
+    children: ["tweaks.command.heal"]
+  tweaks.command.home:
+    description: "Allows players to teleport to their homes"
+    default: "true"
+  tweaks.command.home.delete:
+    description: "Allows players to delete their homes"
+    default: "true"
+    children: ["tweaks.command.home.set"]
+  tweaks.command.home.limit.bypass:
+    description: "Allows players to bypass the home limit"
+    default: "op"
+  tweaks.command.home.set:
+    description: "Allows players to set homes"
+    default: "true"
+    children: ["tweaks.command.home"]
+  tweaks.command.home.set.named:
+    description: "Allows players to set named homes"
+    default: "true"
+    children: ["tweaks.command.home.set"]
+  tweaks.command.inventory.edit:
+    children: ["tweaks.command.inventory"]
+  tweaks.command.lobby:
+    default: "true"
+  tweaks.command.msg:
+    default: "true"
+  tweaks.command.msg.reply:
+    default: "true"
+  tweaks.command.msg.toggle:
+    default: "true"
+  tweaks.command.ping.others:
+    children: ["tweaks.command.ping"]
+  tweaks.command.setspawn:
+    description: "Allows players to use the setspawn command"
+    default: "op"
+    children: ["tweaks.command.spawn"]
+  tweaks.command.spawn:
+    description: "Allows players to use the spawn command"
+    default: "true"
+  tweaks.command.speed.others:
+    children: ["tweaks.command.speed"]
+  tweaks.command.time.add:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.afternoon:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.day:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.midnight:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.night:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.noon:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.query:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.set:
+    children: ["tweaks.command.time.add"]
+  tweaks.command.time.sunrise:
+    children: ["tweaks.command.time"]
+  tweaks.command.time.sunset:
+    children: ["tweaks.command.time"]
+  tweaks.command.tpa:
+    default: "true"
+  tweaks.command.tpa.accept:
+    default: "true"
+  tweaks.command.tpa.deny:
+    default: "true"
+  tweaks.command.tpa.here:
+    default: "true"
+  tweaks.command.tpa.toggle:
+    default: "true"
+  tweaks.command.vanish.others:
+    children: ["tweaks.command.vanish"]
+  tweaks.command.warp:
+    description: "Allows players to warp themselves"
+    default: "true"
+  tweaks.command.warp.delete:
+    description: "Allows players to delete warps"
+    default: "op"
+    children: ["tweaks.command.warp.set"]
+  tweaks.command.warp.set:
+    description: "Allows players to set warps"
+    default: "op"
+    children: ["tweaks.command.warp"]
+  tweaks.command.weather.rain:
+    children: ["tweaks.command.weather"]
+  tweaks.command.weather.sun:
+    children: ["tweaks.command.weather"]
+  tweaks.command.weather.thunder:
+    children: ["tweaks.command.weather"]
+  tweaks.commands.environmental:
+    description: "Grants access to all environmental commands"
+    default: "op"
+    children:
+      - "tweaks.command.time.query"
+      - "tweaks.command.time.set"
+      - "tweaks.command.weather.rain"
+      - "tweaks.command.weather.sun"
+      - "tweaks.command.weather.thunder"
+  tweaks.commands.item:
+    description: "Grants access to all item commands"
+    default: "op"
+    children:
+      - "tweaks.command.enchant"
+      - "tweaks.command.head"
+      - "tweaks.command.item"
+      - "tweaks.command.lore"
+      - "tweaks.command.rename"
+      - "tweaks.command.repair"
+      - "tweaks.command.unbreakable"
+      - "tweaks.command.unenchant"
+  tweaks.commands.player:
+    description: "Grants access to all player commands"
+    default: "op"
+    children:
+      - "tweaks.command.back"
+      - "tweaks.command.enderchest"
+      - "tweaks.command.feed"
+      - "tweaks.command.fly"
+      - "tweaks.command.gamemode"
+      - "tweaks.command.god"
+      - "tweaks.command.hat"
+      - "tweaks.command.heal"
+      - "tweaks.command.inventory"
+      - "tweaks.command.offline-tp"
+      - "tweaks.command.ping"
+      - "tweaks.command.seen"
+      - "tweaks.command.speed"
+      - "tweaks.command.suicide"
+      - "tweaks.command.trash"
+      - "tweaks.command.vanish"
+  tweaks.commands.server:
+    description: "Grants access to all server commands"
+    default: "op"
+    children:
+      - "tweaks.command.broadcast"
+      - "tweaks.command.lobby"
+      - "tweaks.command.motd"
+  tweaks.commands.workstation:
+    description: "Grants access to all workstation commands"
+    default: "op"
+    children:
+      - "tweaks.command.anvil"
+      - "tweaks.command.cartography-table"
+      - "tweaks.command.enchanting-table"
+      - "tweaks.command.grindstone"
+      - "tweaks.command.loom"
+      - "tweaks.command.smithing-table"
+      - "tweaks.command.stonecutter"
+      - "tweaks.command.workbench"
+  tweaks.teleport.cooldown.bypass:
+    default: "op"

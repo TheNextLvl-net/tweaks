@@ -1,0 +1,24 @@
+{
+  "linter": {
+    "quickFix": {
+      "style": [
+        "FullyQualifiedNameCanBeImported",
+        "LocalCanBeFinal",
+        "MissingOverrideAnnotation",
+        "OnDemandImport",
+        "SequencedCollectionMethodCanBeUsed"
+      ]
+    },
+    "rules": {
+      "style": {
+        "CodeBlock2Expr": "off",
+        "LocalCanBeFinal": "error",
+        "OnDemandImport": "error",
+        "WeakerAccess": "error"
+      },
+      "correctness": {
+        "UnusedDeclaration": "error"
+      }
+    }
+  }
+}
