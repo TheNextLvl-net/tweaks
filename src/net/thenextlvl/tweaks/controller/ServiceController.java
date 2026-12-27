@@ -1,110 +1,194 @@
 package net.thenextlvl.tweaks.controller;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.thenextlvl.service.chat.ChatController;
+import net.thenextlvl.effect.Effect;
+import net.thenextlvl.service.Controller;
+import net.thenextlvl.service.Services;
+import net.thenextlvl.service.economy.Account;
 import net.thenextlvl.service.economy.EconomyController;
+import net.thenextlvl.service.economy.bank.Bank;
 import net.thenextlvl.service.economy.bank.BankController;
 import net.thenextlvl.service.economy.currency.Currency;
-import net.thenextlvl.service.group.GroupController;
-import net.thenextlvl.service.group.GroupHolder;
-import net.thenextlvl.service.model.MetadataHolder;
 import net.thenextlvl.service.permission.PermissionController;
+import net.thenextlvl.service.permission.PermissionHolder;
+import net.thenextlvl.service.permission.feature.GroupMember;
+import net.thenextlvl.service.permission.feature.Groups;
+import net.thenextlvl.service.permission.feature.Metadata;
+import net.thenextlvl.service.permission.feature.Prefixes;
+import net.thenextlvl.service.permission.feature.Weight;
+import net.thenextlvl.service.placeholder.Placeholders;
 import net.thenextlvl.tweaks.TweaksPlugin;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import java.time.Duration;
+import java.util.Comparator;
 import java.util.Optional;
-import java.util.function.Function;
+import java.util.OptionalInt;
 
 @NullMarked
 public final class ServiceController {
-    private final @Nullable BankController banks;
-    private final @Nullable ChatController chat;
-    private final @Nullable EconomyController economy;
-    private final @Nullable GroupController groups;
-    private final @Nullable PermissionController permissions;
+    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+
+    private final Cache<Key, Object> known = CacheBuilder.newBuilder().expireAfterAccess(Duration.ofMinutes(10)).build();
 
     public ServiceController(final TweaksPlugin plugin) {
-        this.banks = loadController(plugin, BankController.class, BankController::getName, "bank");
-        this.chat = loadController(plugin, ChatController.class, ChatController::getName, "chat");
-        this.economy = loadController(plugin, EconomyController.class, EconomyController::getName, "economy");
-        this.groups = loadController(plugin, GroupController.class, GroupController::getName, "group");
-        this.permissions = loadController(plugin, PermissionController.class, PermissionController::getName, "permission");
+        TweaksPlaceholders.create(plugin, this).register();
     }
 
-    private <C> @Nullable C loadController(final TweaksPlugin plugin, final Class<C> clazz, final Function<C, String> name, final String description) {
-        final C controller = plugin.getServer().getServicesManager().load(clazz);
-        if (controller != null) plugin.getComponentLogger().info(
-                "Using {} as {} provider",
-                name.apply(controller), description
-        );
-        return controller;
+    /**
+     * Returns the placeholders of PlaceholderAPI and MiniPlaceholders for a text about a player.
+     *
+     * @param player who the text is about
+     * @param viewer who sees the text, or {@code null} if it is not a player
+     * @return the tags
+     */
+    public TagResolver placeholders(final Player player, @Nullable final Player viewer) {
+        return viewer != null ? Placeholders.relationalResolver(player, viewer) : Placeholders.resolver(player);
     }
 
     public TagResolver serviceResolvers(final Player player) {
         final var builder = TagResolver.builder();
-        Optional.ofNullable(groups).flatMap(groups -> groups.getGroupHolder(player)
-                .map(GroupHolder::getPrimaryGroup).flatMap(groups::getGroup)).ifPresent(group -> {
-                    builder.resolver(Placeholder.parsed("group", group.getDisplayName().orElse(group.getName())));
-                    group.getPrefix().ifPresent(prefix -> builder.resolver(Placeholder.parsed("group_prefix", prefix)));
-                    group.getSuffix().ifPresent(suffix -> builder.resolver(Placeholder.parsed("group_suffix", suffix)));
-                });
-        Optional.ofNullable(chat).flatMap(chat -> chat.getProfile(player)).ifPresent(profile -> {
-            builder.resolver(Placeholder.parsed("chat_display_name", profile.getDisplayName().orElse(player.getName())));
-            profile.getPrefix().ifPresent(prefix -> builder.resolver(Placeholder.parsed("chat_prefix", prefix)));
-            profile.getSuffix().ifPresent(suffix -> builder.resolver(Placeholder.parsed("chat_suffix", suffix)));
-        });
-        // todo: add proper placeholder support
-        Optional.ofNullable(economy).ifPresent(economy -> {
-            final var currency = economy.getCurrencyController().getDefaultCurrency();
-            economy.getAccount(player).ifPresent(account -> {
-                builder.resolver(Placeholder.component("balance", currency.format(account.getBalance(currency), player)));
-                builder.resolver(Placeholder.parsed("balance_unformatted", account.getBalance(currency).toString()));
-            });
-            registerCurrencyTags(player, currency, builder);
-        });
-        Optional.ofNullable(banks).ifPresent(banks -> {
-            final var currency = banks.getCurrencyController().getDefaultCurrency();
-            banks.getBank(player).ifPresent(account -> {
-                builder.resolver(Placeholder.component("bank_balance", currency.format(account.getBalance(currency), player)));
-                builder.resolver(Placeholder.parsed("bank_balance_unformatted", account.getBalance(currency).toString()));
-            });
-            if (economy == null) registerCurrencyTags(player, currency, builder);
-        });
+        Services.find(PermissionController.class).ifPresent(permissions -> registerPermissionTags(permissions, player, builder));
+        final var economy = Services.find(EconomyController.class);
+        final var banks = Services.find(BankController.class);
+        economy.ifPresent(controller -> registerBalance(controller, "balance", controller.getAccount(player), player, builder));
+        banks.ifPresent(controller -> getBank(controller, player).ifPresent(bank ->
+                registerBalance(controller, "bank_balance", bank, player, builder)));
+        economy.map(EconomyController::getDefaultCurrency)
+                .or(() -> banks.map(BankController::getDefaultCurrency))
+                .ifPresent(currency -> registerCurrencyTags(player, currency, builder));
         return builder.build();
     }
 
+    private void registerPermissionTags(final PermissionController permissions, final Player player, final TagResolver.Builder builder) {
+        final var user = permissions.getUser(player);
+        getMetadata(permissions, player, "DISPLAY_NAME").ifPresent(name -> builder.resolver(Placeholder.parsed("chat_display_name", name)));
+        registerPrefixes(permissions, user, player.getUniqueId(), "chat", builder);
+        getPrimaryGroup(permissions, player).ifPresent(name -> {
+            builder.resolver(Placeholder.parsed("group", name));
+            permissions.getFeature(Groups.class).ifPresent(groups ->
+                    registerPrefixes(permissions, groups.getGroup(name), name, "group", builder));
+        });
+    }
+
+    private void registerPrefixes(
+            final PermissionController permissions, final PermissionHolder holder, final Object id,
+            final String tag, final TagResolver.Builder builder
+    ) {
+        holder.getFeature(Prefixes.class).ifPresent(prefixes -> {
+            prefixes.getCachedPrefix()
+                    .or(() -> read(new Key(permissions, id, "prefix"), prefixes.getPrefix()).flatMap(prefix -> prefix))
+                    .ifPresent(prefix -> builder.resolver(Placeholder.parsed(tag + "_prefix", prefix)));
+            prefixes.getCachedSuffix()
+                    .or(() -> read(new Key(permissions, id, "suffix"), prefixes.getSuffix()).flatMap(suffix -> suffix))
+                    .ifPresent(suffix -> builder.resolver(Placeholder.parsed(tag + "_suffix", suffix)));
+        });
+    }
+
+    private void registerBalance(final Controller controller, final String tag, final Account account, final Player player, final TagResolver.Builder builder) {
+        final var currency = account.getCurrencyProvider().getDefaultCurrency();
+        account.getCachedBalance(currency)
+                .or(() -> read(new Key(controller, player.getUniqueId(), tag), account.getBalance(currency)))
+                .ifPresent(balance -> {
+                    builder.resolver(Placeholder.component(tag, currency.format(balance, player)));
+                    builder.resolver(Placeholder.parsed(tag + "_unformatted", balance.stripTrailingZeros().toPlainString()));
+                });
+    }
+
+    /**
+     * Returns the first bank the player owns, by name.
+     */
+    private Optional<Bank> getBank(final BankController controller, final Player player) {
+        final var id = player.getUniqueId();
+        return read(new Key(controller, id, "bank"), controller.getBanks(id).map(banks -> banks.stream()
+                .filter(bank -> bank.getOwner().filter(id::equals).isPresent())
+                .min(Comparator.comparing(Bank::getName)))).flatMap(bank -> bank);
+    }
+
     private static void registerCurrencyTags(final Player player, final Currency currency, final TagResolver.Builder builder) {
-        currency.getDisplayNameSingular(player).ifPresent(name -> builder.resolver(Placeholder.component("currency_name", name)));
-        currency.getDisplayNamePlural(player).ifPresent(name -> builder.resolver(Placeholder.component("currency_name_plural", name)));
-        builder.resolver(Placeholder.component("currency_symbol", currency.getSymbol()));
+        currency.getDisplayNameSingular(player.locale()).ifPresent(name -> builder.resolver(Placeholder.component("currency_name", name)));
+        currency.getDisplayNamePlural(player.locale()).ifPresent(name -> builder.resolver(Placeholder.component("currency_name_plural", name)));
+        currency.getSymbol().ifPresent(symbol -> builder.resolver(Placeholder.component("currency_symbol", symbol)));
     }
 
     public int getChatDeleteWeight(final Player player) {
-        return Optional.ofNullable(permissions)
-                .flatMap(controller -> controller.getPermissionHolder(player))
-                .filter(holder -> holder instanceof MetadataHolder)
-                .map(holder -> (MetadataHolder) holder)
-                .flatMap(holder -> holder.intInfoNode("chat-delete-weight"))
+        return Services.find(PermissionController.class)
+                .flatMap(permissions -> getMetadata(permissions, player, "chat-delete-weight"))
+                .flatMap(ServiceController::parse)
                 .orElse(-1);
     }
 
+    /**
+     * Returns the weight of the player's primary group. While it is not known yet, nobody has a higher one, so that
+     * their messages cannot be deleted by mistake.
+     */
     public int getWeight(final Player player) {
-        return Optional.ofNullable(groups)
-                .flatMap(controller -> controller.getGroupHolder(player)
-                        .map(GroupHolder::getPrimaryGroup)
-                        .flatMap(controller::getGroup))
-                .map(group -> group.getWeight().orElse(0))
-                .orElse(0);
+        final var permissions = Services.find(PermissionController.class).orElse(null);
+        if (permissions == null) return 0;
+        final var member = permissions.getUser(player).getFeature(GroupMember.class).orElse(null);
+        final var groups = permissions.getFeature(Groups.class).orElse(null);
+        if (member == null || groups == null) return 0;
+        return read(new Key(permissions, player.getUniqueId(), "weight"), member.getPrimaryGroup()
+                .flatMap(group -> group.flatMap(name -> groups.getGroup(name).getFeature(Weight.class))
+                        .map(Weight::getWeight)
+                        .orElseGet(() -> Effect.succeed(OptionalInt.empty())))
+        ).map(weight -> weight.orElse(0)).orElse(Integer.MAX_VALUE);
     }
 
+    /**
+     * Returns the maximum number of homes that is defined for the player, and waits for it if it has to be loaded.
+     */
     public Optional<Integer> getMaxHomeCount(final Player player) {
-        return Optional.ofNullable(permissions)
-                .flatMap(controller -> controller.getPermissionHolder(player))
-                .filter(holder -> holder instanceof MetadataHolder)
-                .map(holder -> (MetadataHolder) holder)
-                .flatMap(permissionHolder -> permissionHolder.intInfoNode("max-homes"));
+        return Services.find(PermissionController.class)
+                .flatMap(permissions -> permissions.getUser(player).getFeature(Metadata.class))
+                .flatMap(metadata -> metadata.getMetadata("max-homes").await(TIMEOUT))
+                .flatMap(ServiceController::parse);
+    }
+
+    /**
+     * Returns the maximum number of homes that is defined for the player, as far as it is known.
+     */
+    public Optional<Integer> getKnownMaxHomeCount(final OfflinePlayer player) {
+        return Services.find(PermissionController.class)
+                .flatMap(permissions -> getMetadata(permissions, player, "max-homes"))
+                .flatMap(ServiceController::parse);
+    }
+
+    private Optional<String> getPrimaryGroup(final PermissionController permissions, final OfflinePlayer player) {
+        return permissions.getUser(player).getFeature(GroupMember.class)
+                .flatMap(member -> read(new Key(permissions, player.getUniqueId(), "group"), member.getPrimaryGroup()))
+                .flatMap(group -> group);
+    }
+
+    private Optional<String> getMetadata(final PermissionController permissions, final OfflinePlayer player, final String key) {
+        return permissions.getUser(player).getFeature(Metadata.class)
+                .flatMap(metadata -> read(new Key(permissions, player.getUniqueId(), "meta." + key), metadata.getMetadata(key)))
+                .flatMap(value -> value);
+    }
+
+    private static Optional<Integer> parse(final String value) {
+        try {
+            return Optional.of(Integer.parseInt(value.trim()));
+        } catch (final NumberFormatException e) {
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * Returns the value of an effect if it is available right away, otherwise the last known one.
+     */
+    @SuppressWarnings("unchecked")
+    private <T> Optional<T> read(final Key key, final Effect<T> effect) {
+        effect.tap(value -> known.put(key, value)).timeout(TIMEOUT).fork();
+        return Optional.ofNullable((T) known.getIfPresent(key));
+    }
+
+    private record Key(Controller controller, Object id, String value) {
     }
 }

@@ -26,11 +26,9 @@ public final class ConnectionListener implements Listener {
                 ? plugin.getServer().getOnlinePlayers().size()
                 : plugin.getServer().getOfflinePlayers().length;
         final var message = event.getPlayer().hasPlayedBefore() ? "player.connected" : "player.welcome";
-        final var resolvers = plugin.serviceResolvers(event.getPlayer())
-                .resolver(Formatter.number("id", id))
-                .build();
         plugin.getServer().forEachAudience(audience -> plugin.bundle().sendMessage(
-                audience, message, resolvers
+                audience, message, plugin.serviceResolvers(event.getPlayer(), audience)
+                .resolver(Formatter.number("id", id)).build()
         ));
         event.joinMessage(null);
     }
@@ -38,9 +36,8 @@ public final class ConnectionListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onPlayerQuit(final PlayerQuitEvent event) {
         if (!plugin.config().general.overrideQuitMessage) return;
-        final var resolvers = plugin.serviceResolvers(event.getPlayer()).build();
         plugin.getServer().forEachAudience(audience -> plugin.bundle().sendMessage(
-                audience, "player.disconnected", resolvers
+                audience, "player.disconnected", plugin.serviceResolvers(event.getPlayer(), audience).build()
         ));
         event.quitMessage(null);
     }

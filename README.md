@@ -206,7 +206,7 @@ These tags can be used within the `chat-format` of your translation files. To in
 | chat_display_name | Displays the player's display name. (not the same as `display_name`) |
 | chat_prefix       | The prefix of the sender.                                            |
 | chat_suffix       | The suffix of the sender.                                            |
-| player_group      | The group of the sender.                                             |
+| group             | The group of the sender.                                             |
 | group_prefix      | The prefix of the sender's group.                                    |
 | group_suffix      | The suffix of the sender's group.                                    |
 
@@ -224,6 +224,29 @@ These tags can be used within the `chat-format` of your translation files. To in
 | currency_name            | Displays the singular form of the server's currency name (e.g., "Dollar", "Coin").                 |
 | currency_name_plural     | Displays the plural form of the currency name (e.g., "Dollars", "Coins").                          |
 | currency_symbol          | Displays the symbol of the currency (e.g., "$", "€").                                              |
+
+## Placeholders
+
+With [ServiceIO](https://github.com/TheNextLvl-net/service-io), the chat format and the messages for joining and leaving can
+use the placeholders of [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) and
+[MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders). They are about the player who writes, joins or
+leaves.
+
+| Plugin           | In general   | With arguments   | About the sender and the viewer |
+| ---------------- | ------------ | ---------------- | ------------------------------- |
+| PlaceholderAPI   | `<papi:a_b>` | `<papi:'a_b:c'>` | `<papi:rel_a_b>`                |
+| MiniPlaceholders | `<a_b>`      | `<a_b:c>`        | `<a_rel_b>`                     |
+
+Tweaks also brings placeholders of its own for both plugins, `%tweaks_homes%` and `<tweaks_homes>` for example:
+
+| Placeholder              | Description                                                  |
+| ------------------------ | ------------------------------------------------------------ |
+| tweaks_homes             | How many homes the player has.                               |
+| tweaks_max_homes         | How many homes the player can have, -1 if there is no limit. |
+| tweaks_accepts_messages  | Whether the player accepts private messages, yes or no.      |
+| tweaks_accepts_teleports | Whether the player accepts teleport requests, yes or no.     |
+| tweaks_vanished          | Whether the player is hidden, yes or no.                     |
+| tweaks_god               | Whether the player is invulnerable, yes or no.               |
 
 For more information about MiniMessage, visit their [Documentation](https://docs.advntr.dev/minimessage/format.html)
 

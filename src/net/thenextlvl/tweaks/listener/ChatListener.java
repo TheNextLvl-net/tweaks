@@ -34,7 +34,7 @@ public final class ChatListener implements Listener {
         if (!plugin.config().general.overrideChat) return;
         final var messageContent = event.signedMessage().message();
         event.renderer((source, displayName, message, viewer) -> {
-            final var arguments = Argument.tagResolver(plugin.serviceResolvers(source).resolvers(
+            final var arguments = Argument.tagResolver(plugin.serviceResolvers(source, viewer).resolvers(
                     Placeholder.component("display_name", displayName),
                     Placeholder.component("message", message),
                     Placeholder.parsed("message_content", messageContent),
