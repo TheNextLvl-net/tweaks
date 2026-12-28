@@ -1,4 +1,5 @@
 {
+  "ignore": ["CHANGELOG.md"],
   "linter": {
     "quickFix": {
       "style": [
