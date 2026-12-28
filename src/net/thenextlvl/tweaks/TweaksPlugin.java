@@ -8,6 +8,7 @@ import dev.faststats.FastStatsContext;
 import dev.faststats.bukkit.FastStatsBukkit;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -109,6 +110,7 @@ import org.bstats.bukkit.Metrics;
 import org.bukkit.Material;
 import org.bukkit.ServerLinks;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -420,10 +422,22 @@ public final class TweaksPlugin extends JavaPlugin {
     private void initControllers() {
         final var serviceIO = getServer().getPluginManager().getPlugin("ServiceIO");
         final var version = serviceIO != null ? serviceIO.getPluginMeta().getVersion() : null;
-        if (serviceIO != null && version.startsWith("3.")) {
+        if (serviceIO != null && isSupported(serviceIO)) {
             this.serviceController = new ServiceController(this);
         } else if (serviceIO != null) {
-            getComponentLogger().warn("ServiceIO version {} is not supported (requires v3)", version);
+            getComponentLogger().warn("ServiceIO version {} is not supported (requires 3.0.0-rc.0 or newer)", version);
+        }
+    }
+
+    /**
+     * Checks for the placeholder API of version 3, which neither version 2 nor the snapshots of version 3 have.
+     */
+    private static boolean isSupported(final Plugin serviceIO) {
+        try {
+            Class.forName("net.thenextlvl.service.placeholder.Placeholders", false, serviceIO.getClass().getClassLoader());
+            return true;
+        } catch (final ClassNotFoundException e) {
+            return false;
         }
     }
 
@@ -476,8 +490,18 @@ public final class TweaksPlugin extends JavaPlugin {
         return serviceController;
     }
 
-    public TagResolver.Builder serviceResolvers(final Player player) {
-        final var resolver = TagResolver.builder().resolvers(
+    /**
+     * Returns the tags for a text about a player.
+     *
+     * @param player who the text is about
+     * @param viewer who sees the text
+     * @return the tags
+     */
+    public TagResolver.Builder serviceResolvers(final Player player, final Audience viewer) {
+        final var resolver = TagResolver.builder();
+        if (serviceController != null)
+            resolver.resolver(serviceController.placeholders(player, viewer instanceof final Player other ? other : null));
+        resolver.resolvers(
                 Placeholder.component("custom_name", Optional.ofNullable(player.customName())
                         .orElseGet(player::name)),
                 Placeholder.component("display_name", player.displayName()),

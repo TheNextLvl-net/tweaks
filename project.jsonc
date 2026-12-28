@@ -21,7 +21,8 @@
   },
   "dev": {
     "io.papermc.paper:paper-api": "26.4.+",
-    "net.thenextlvl:service-io": "^3.0.0-pre11"
+    "net.thenextlvl.services:effect": "3.0.0-rc.0",
+    "net.thenextlvl:service-io": "3.0.0-rc.0"
   },
   "relocate": {
     "org.bstats": "net.thenextlvl.tweaks.metrics.bstats",
